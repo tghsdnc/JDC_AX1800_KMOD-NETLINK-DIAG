@@ -3,7 +3,7 @@
 用 GitHub Actions + ImmortalWrt 官方 SDK 编译 `kmod-netlink-diag`（`netlink_diag.ko`），
 产出可直接 `apk add` 的包。
 
-目标设备（已通过 SSH 从 root@192.168.0.1 确认）：
+目标设备
 
 | 项目 | 值 |
 | --- | --- |
@@ -31,7 +31,7 @@ OpenWrt 的 kmod 包默认带一条硬依赖 `kernel = <版本>~<构建哈希>-r
 
 1. Actions → **Build kmod-netlink-diag** → Run workflow（修改工作流文件并推送到 main 也会自动运行）。
 2. 产物在 Artifacts，同时发布到 Releases。
-3. 安装到路由器（PowerShell，使用你的 SSH 密钥，无需密码）：
+3. 安装到路由器：
 
 ```powershell
 .\scripts\Deploy-ToRouter.ps1                       # 需要 gh，取最新 Release
