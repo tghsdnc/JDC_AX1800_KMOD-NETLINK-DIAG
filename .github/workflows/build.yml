@@ -52,7 +52,7 @@ jobs:
         run: |
           BASE="https://downloads.immortalwrt.org/releases/${VERSION}/targets/${TARGET}/${SUBTARGET}"
           SDK_FILE=$(curl -fsSL "$BASE/" \
-            | grep -oE 'immortalwrt-sdk-[A-Za-z0-9._+-]+\.Linux-x86_64\.tar\.(zst|xz)' \
+            | grep -oE '(immortalwrt-)?sdk-[A-Za-z0-9._+-]+\.Linux-x86_64\.tar\.(zst|xz)' \
             | sort -u | head -n1)
           [ -n "$SDK_FILE" ] || { echo "::error::SDK file not found under $BASE"; exit 1; }
           echo "SDK: $SDK_FILE"
@@ -95,6 +95,7 @@ jobs:
           VERMAGIC=$(strings "$KO" | grep '^vermagic=' | head -n1 | cut -d= -f2-)
           echo "module vermagic : $VERMAGIC"
           echo "router vermagic : $EXPECTED_VERMAGIC"
+          if [ "${VERMAGIC%% *}" != "${EXPECTED_VERMAGIC%% *}" ]; then echo "::error::SDK kernel ${VERMAGIC%% *} != router kernel ${EXPECTED_VERMAGIC%% *}; the module cannot load"; exit 1; fi
           if [ "$VERMAGIC" != "$EXPECTED_VERMAGIC" ]; then
             echo "::warning::vermagic differs from the router kernel; the module may refuse to load"
           fi

@@ -1,4 +1,4 @@
-# kmod-netlink-diag 云编译
+# JDC AX1800 (LibWrt) kmod-netlink-diag 云编译
 
 用 GitHub Actions + ImmortalWrt 官方 SDK 编译 `kmod-netlink-diag`（`netlink_diag.ko`），
 产出可直接 `apk add` 的包。
@@ -7,7 +7,7 @@
 
 | 项目 | 值 |
 | --- | --- |
-| 固件 | ImmortalWrt 25.12.2（r38135-0c4cd0f9920a） |
+| 固件 | LibWrt 25.12.2（r38135-0c4cd0f9920a，软件源为 ImmortalWrt 25.12.2） |
 | 平台 | qualcommax / ipq60xx |
 | 架构 | aarch64_cortex-a53 |
 | 内核 | 6.12.103 |
@@ -22,7 +22,10 @@ OpenWrt 的 kmod 包默认带一条硬依赖 `kernel = <版本>~<构建哈希>-r
 
 注意：内核加载模块时仍会校验 vermagic（版本号、SMP/preempt 等），
 所以内核版本必须一致，这里是 `6.12.103`。工作流会打印模块 vermagic，
-与路由器不一致时给出 warning。
+内核版本不同直接报错，其余标志不同给出 warning。
+
+路由器内核哈希是 `0fc3961c…`，ImmortalWrt 官方 25.12.2 的是 `cc8a6bc6…`，
+两者不同，所以官方 kmods 源里的包装不上，这也是要去掉哈希依赖的原因。
 
 ## 使用
 
